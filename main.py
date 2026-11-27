@@ -41,6 +41,8 @@ def build_line() -> str:
         raise ValueError("line must not start or end with white space")
     if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line")
+    if "  " in line:
+        raise ValueError("line must not contain a double space")
     if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in line):
         raise ValueError("line must not contain control characters")
     return line
